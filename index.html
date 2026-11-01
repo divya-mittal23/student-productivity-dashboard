@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StudyFlow - Student Productivity Dashboard" />
+  <title>StudyFlow | Student Productivity Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudyFlow home">
+        <span class="brand-mark">S</span><span>studyflow</span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-link" data-page="tasks"><span>☑</span> My Tasks <b class="nav-count" id="navTaskCount">0</b></button>
+        <button class="nav-link" data-page="subjects"><span>▤</span> Subjects</button>
+        <button class="nav-link" data-page="schedule"><span>◷</span> Study Planner</button>
+        <button class="nav-link" data-page="timer"><span>◉</span> Focus Timer</button>
+        <button class="nav-link" data-page="analytics"><span>▥</span> Analytics</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <div class="tip-icon">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>Stay consistent and make today count.</p>
+        </div>
+        <button class="nav-link" id="resetDemo"><span>↻</span> Reset demo data</button>
+        <div class="profile-mini">
+          <div class="avatar">S</div>
+          <div><strong id="sidebarName">Student</strong><small>My workspace</small></div>
+          <span class="more">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+        <div class="top-actions">
+          <div class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search tasks and subjects..." aria-label="Search tasks and subjects"></div>
+          <span class="today-pill" id="todayLabel"></span>
+          <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☼</button>
+          <button class="avatar top-avatar" id="profileButton" title="Edit profile">S</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="welcomeDate">YOUR LEARNING SPACE</p><p class="live-clock" id="liveClock">--:--:--</p><h1><span id="greetingText">Good evening</span>, <span id="welcomeName">Student</span> <span class="wave">✦</span></h1><p class="muted">A little progress each day adds up to big results.</p></div>
+          <button class="primary-btn" data-go="tasks">＋ Add a task</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon purple">✓</span></div><div class="stat-value" id="statCompleted">0</div><div class="stat-foot"><span class="positive" id="completionPraise">Let’s get started</span><span>All time</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending tasks</span><span class="stat-icon orange">◷</span></div><div class="stat-value" id="statPending">0</div><div class="stat-foot"><span>On your list</span><span id="dueSoonText">0 due soon</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Study sessions</span><span class="stat-icon blue">◎</span></div><div class="stat-value" id="statSessions">0</div><div class="stat-foot"><span>Focus sessions</span><span id="studyMinutes">0 min studied</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Productivity score</span><span class="stat-icon green">✦</span></div><div class="stat-value"><span id="statScore">0</span><small class="value-suffix">%</small></div><div class="stat-foot"><span class="positive">Your momentum</span><span>Based on activity</span></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel tasks-panel">
+            <div class="panel-heading"><div><h2>Today's tasks</h2><p class="muted">Make your priorities happen.</p></div><button class="text-btn" data-go="tasks">View all →</button></div>
+            <div id="dashboardTasks" class="compact-task-list"></div>
+          </article>
+          <article class="panel progress-panel">
+            <div class="panel-heading"><div><h2>Subject progress</h2><p class="muted">Your learning at a glance.</p></div><button class="text-btn" data-go="subjects">Details →</button></div>
+            <div id="dashboardSubjects" class="subject-progress-list"></div>
+          </article>
+          <article class="panel week-panel">
+            <div class="panel-heading"><div><h2>Weekly activity</h2><p class="muted">Completed tasks this week</p></div><span class="tiny-tag">THIS WEEK</span></div>
+            <div class="week-chart" id="weekChart"></div>
+          </article>
+          <article class="panel week-panel">
+            <div class="panel-heading"><div><h2>Monthly activity</h2><p class="muted">Completed tasks this month</p></div><span class="tiny-tag">THIS MONTH</span></div>
+            <div class="week-chart" id="dashboardMonthlyChart"></div>
+          </article>
+          <article class="panel reminders-panel"><div class="panel-heading"><div><h2>Reminders</h2><p class="muted">Keep important moments in sight.</p></div><button class="text-btn" id="addReminderBtn">＋ Add</button></div><div id="reminderList" class="reminder-list"></div></article>
+          <article class="panel quote-panel">
+            <div class="quote-mark">“</div><p id="dailyQuote">You don't have to be perfect. You just have to begin.</p><span> A NOTE TO YOURSELF</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="page-heading"><div><p class="eyebrow">GET THINGS DONE</p><h1>My Tasks</h1><p class="muted">Organize your work, one task at a time.</p></div><button class="primary-btn" id="addTaskBtn">＋ New task</button></div>
+        <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="taskSearch" placeholder="Search tasks..." /></div><select id="taskFilter"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option></select><select id="priorityFilter"><option value="all">All priorities</option><option value="High">High priority</option><option value="Medium">Medium priority</option><option value="Low">Low priority</option></select></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Your task list</h2><p class="muted" id="taskListSubtitle">Keep your next steps clear.</p></div><span class="tiny-tag" id="taskCountTag">0 TASKS</span></div><div id="fullTaskList" class="full-task-list"></div></div>
+      </section>
+
+      <section class="page" id="page-subjects">
+        <div class="page-heading"><div><p class="eyebrow">LEARN WITH PURPOSE</p><h1>Subjects</h1><p class="muted">Track the topics you're working through.</p></div><button class="primary-btn" id="addSubjectBtn">＋ Add subject</button></div>
+        <div class="subject-cards" id="subjectCards"></div>
+      </section>
+
+      <section class="page" id="page-schedule">
+        <div class="page-heading"><div><p class="eyebrow">MAKE TIME FOR WHAT MATTERS</p><h1>Study Planner</h1><p class="muted">Build a routine that works for you.</p></div><button class="primary-btn" id="addScheduleBtn">＋ Add study plan</button></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Your study plan</h2><p class="muted">A simple view of your planned sessions.</p></div><span class="tiny-tag">MY SCHEDULE</span></div><div id="scheduleList" class="schedule-list"></div></div>
+      </section>
+
+      <section class="page" id="page-timer">
+        <div class="page-heading"><div><p class="eyebrow">FOCUS MODE</p><h1>Focus Timer</h1><p class="muted">Give one task your full attention.</p></div></div>
+        <div class="timer-layout">
+          <article class="panel timer-panel">
+            <div class="timer-tabs"><button class="timer-tab active" data-minutes="25">Pomodoro · 25 min</button><button class="timer-tab" data-minutes="50">Deep focus · 50 min</button><button class="timer-tab" data-minutes="5">Short break · 5 min</button></div>
+            <div class="timer-ring" id="timerRing"><div><strong id="timerDisplay">25:00</strong><span id="timerStatus">READY TO FOCUS</span></div></div>
+            <div class="timer-controls"><button class="primary-btn" id="timerStart">Start focus</button><button class="secondary-btn" id="timerReset">Reset</button></div>
+            <p class="muted timer-note">Tip: choose one small goal before you begin.</p>
+          </article>
+          <article class="panel session-panel"><div class="panel-heading"><div><h2>Focus history</h2><p class="muted">Your completed focus sessions.</p></div><span class="stat-icon blue">◎</span></div><div class="session-big" id="timerSessions">0</div><p class="muted">sessions completed</p><div class="session-divider"></div><div class="session-row"><span>Total focus time</span><strong id="timerTotal">0 min</strong></div><div class="session-row"><span>Today's sessions</span><strong id="timerToday">0</strong></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="page-heading"><div><p class="eyebrow">NOTICE YOUR PROGRESS</p><h1>Analytics</h1><p class="muted">A snapshot of your productivity journey.</p></div></div>
+        <div class="stats-grid analytics-stats">
+          <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">☑</span></div><div class="stat-value" id="anaTotal">0</div><div class="stat-foot"><span>Created tasks</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Completion rate</span><span class="stat-icon green">✓</span></div><div class="stat-value"><span id="anaRate">0</span><small class="value-suffix">%</small></div><div class="stat-foot"><span>Tasks completed</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Focus time</span><span class="stat-icon blue">◷</span></div><div class="stat-value" id="anaMinutes">0</div><div class="stat-foot"><span>Minutes recorded</span></div></article>
+        </div>
+        <div class="content-grid analytics-grid"><article class="panel week-panel"><div class="panel-heading"><div><h2>Weekly task completion</h2><p class="muted">Completed tasks by day</p></div><span class="tiny-tag">THIS WEEK</span></div><div class="week-chart large-chart" id="analyticsChart"></div></article><article class="panel week-panel"><div class="panel-heading"><div><h2>Monthly task completion</h2><p class="muted">Completed tasks by week this month</p></div><span class="tiny-tag">THIS MONTH</span></div><div class="week-chart large-chart" id="monthlyChart"></div></article><article class="panel progress-panel"><div class="panel-heading"><div><h2>Subject overview</h2><p class="muted">Progress across your subjects</p></div></div><div id="analyticsSubjects" class="subject-progress-list"></div></article></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1><p class="muted">Personalize your StudyFlow workspace.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Appearance & themes</h2><p class="muted">Choose a color style for your workspace.</p></div></div><div class="theme-options"><button class="theme-choice" data-theme="violet"><i class="swatch violet-swatch"></i><strong>Lavender</strong><small>Soft violet</small></button><button class="theme-choice" data-theme="ocean"><i class="swatch ocean-swatch"></i><strong>Ocean</strong><small>Cool blue</small></button><button class="theme-choice" data-theme="forest"><i class="swatch forest-swatch"></i><strong>Forest</strong><small>Fresh green</small></button><button class="theme-choice" data-theme="sunset"><i class="swatch sunset-swatch"></i><strong>Sunset</strong><small>Warm coral</small></button></div><div class="setting-row"><div><strong>Dark mode</strong><small>Use the darker color palette.</small></div><label class="switch"><input type="checkbox" id="settingsDark"><span></span></label></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Profile</h2><p class="muted">Update your name and profile photo.</p></div></div><div class="profile-setting"><div class="avatar profile-preview" id="settingsAvatar">S</div><div><strong id="settingsProfileName">Student</strong><small>Profile preview</small></div></div><div class="field"><label>Display name</label><input id="settingsName" maxlength="30" placeholder="Your name"></div><div class="field"><label>Profile photo</label><input id="profilePhotoInput" type="file" accept="image/*"></div><div class="field"><label>Or choose an avatar</label><div class="avatar-picker" id="avatarPicker"><button type="button" class="avatar-option" data-avatar="🦊">🦊</button><button type="button" class="avatar-option" data-avatar="🐼">🐼</button><button type="button" class="avatar-option" data-avatar="🐨">🐨</button><button type="button" class="avatar-option" data-avatar="🐸">🐸</button><button type="button" class="avatar-option" data-avatar="🦄">🦄</button><button type="button" class="avatar-option" data-avatar="🐯">🐯</button><button type="button" class="avatar-option" data-avatar="🐻">🐻</button><button type="button" class="avatar-option" data-avatar="🐱">🐱</button><button type="button" class="avatar-option" data-avatar="🌻">🌻</button><button type="button" class="avatar-option" data-avatar="⭐">⭐</button></div><small class="muted">Choose an avatar or upload your own photo.</small></div><button class="primary-btn" id="saveProfileSettings">Save profile</button></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow">STUDYFLOW</p><h2 id="modalTitle">Add a task</h2></div><button class="close-btn" id="modalClose" aria-label="Close">×</button></div>
+      <form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="modalCancel">Cancel</button><button type="submit" class="primary-btn" id="modalSubmit">Save</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
